@@ -1,0 +1,58 @@
+1) The Executors Framework was introduced in Java 5 as a part of java.util
+.concurrent package to simplify the development of concurrent applications by
+abstracting away many of the complexities involved in creating and managing
+threads.
+
+2) Features
+    1) Manual Thread management
+    2) Resource Management
+    3) Scalability
+    4) Thread Reuse
+    5) Error Handling
+
+3) 3 Core Interfaces
+    1) Executor
+    2) ExecutorService
+    3) ScheduledExecutorService
+
+4) Runnable interface only has one method it is run() which returns void
+   Callable Returns V that is Generic
+   in submit method Provided by ExecutorService there are 3 methods 2 use
+   Runnable Interface and 1 uses Callable
+
+5) Difference between runnable and callable
+
+    Runnable
+        1) does not return anything
+        2) has run() method
+        3) in the method signature there is no throws
+            so if you want to do any any task that throw exception you can only
+            handle it through try catch
+
+    Callable
+        1) returns Generic
+        2) has call() method
+        3) it has throws Exception signature in method
+
+6) ExecutorService methods
+    1) .submit(r)
+    2) .submit(c)
+    3) .submit(r,ret)
+    4) .shutdown()
+    5) .shutdownNow()
+    6) .awaitTermination()
+    7) .isShutdown()
+    8) .isTerminated()
+    9) .invokeAll()
+
+7) future methods
+    1) .get()
+    2) .isDone()
+    3) .isCancelled()
+    4) .get( , time)
+
+8) newCachedThreadPool - dynamically creates or destroys thread as per the need
+    only risk in this is too many threads will be created if not checked
+    it depends upon number of task and cost of task
+
+    only used when load is variable and short lived
